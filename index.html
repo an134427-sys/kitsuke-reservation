@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>着付け予約フォーム</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+      background: #faf8f5;
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 16px;
+    }
+
+    .container {
+      background: #fff;
+      border: 1px solid #e0d8ce;
+      border-radius: 4px;
+      padding: 48px 40px;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: normal;
+      letter-spacing: 0.1em;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #222;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 36px;
+      font-family: sans-serif;
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: #444;
+      font-family: sans-serif;
+    }
+
+    label .required {
+      background: #c0392b;
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 1px 5px;
+      border-radius: 2px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    input[type="email"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      font-size: 1rem;
+      font-family: sans-serif;
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    input[type="email"]:focus,
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #8b6f4e;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 24px;
+    }
+
+    .radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-family: sans-serif;
+      color: #333;
+      margin-bottom: 0;
+    }
+
+    input[type="radio"] {
+      accent-color: #8b6f4e;
+      width: 16px;
+      height: 16px;
+    }
+
+    .price-preview {
+      background: #faf3e8;
+      border: 1px solid #e0c890;
+      border-radius: 3px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-family: sans-serif;
+    }
+
+    .price-preview .label {
+      font-size: 0.82rem;
+      color: #888;
+      margin-bottom: 4px;
+    }
+
+    .price-preview .amount {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #6b4c2a;
+    }
+
+    .price-preview .breakdown {
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 4px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: #8b6f4e;
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      font-family: sans-serif;
+      transition: background 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background: #6b4c2a;
+    }
+
+    /* 完了画面 */
+    #complete-screen {
+      display: none;
+      text-align: center;
+    }
+
+    #complete-screen .check-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    #complete-screen h2 {
+      font-size: 1.3rem;
+      font-weight: normal;
+      margin-bottom: 12px;
+      color: #222;
+    }
+
+    #complete-screen p {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.8;
+      font-family: sans-serif;
+      margin-bottom: 8px;
+    }
+
+    .summary-box {
+      background: #f8f5f0;
+      border: 1px solid #e0d8ce;
+      border-radius: 3px;
+      padding: 20px 24px;
+      margin: 24px 0;
+      text-align: left;
+    }
+
+    .summary-box .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-family: sans-serif;
+      padding: 5px 0;
+      border-bottom: 1px dashed #e0d8ce;
+      color: #555;
+    }
+
+    .summary-box .row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-box .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #c8b89a;
+    }
+
+    .summary-box .total-label {
+      font-size: 0.9rem;
+      font-family: sans-serif;
+      color: #444;
+    }
+
+    .summary-box .total-amount {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #6b4c2a;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      color: #aaa;
+      font-family: sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 予約フォーム -->
+    <div id="form-screen">
+      <h1>着付け予約フォーム</h1>
+      <p class="subtitle">ご予約内容をご入力ください</p>
+
+      <form id="reservation-form" novalidate>
+
+        <div class="form-group">
+          <label>メールアドレス <span class="required">必須</span></label>
+          <input type="email" id="email" placeholder="example@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>着付け内容 <span class="required">必須</span></label>
+          <select id="menu" required>
+            <option value="">選択してください</option>
+            <option value="houmongi" data-price="8500">訪問着・袴（付け下げ・小紋・名古屋帯含む）</option>
+            <option value="furisode" data-price="10000">振袖・留袖</option>
+            <option value="753_7" data-price="8500">七五三（7歳）</option>
+            <option value="753_35" data-price="7500">七五三（3歳・5歳）</option>
+            <option value="male_hakama" data-price="8500">男性袴</option>
+            <option value="male_753" data-price="5500">男性袴（七五三のお父様）</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>早朝対応（7時まで） <span class="required">必須</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="early" value="yes"> はい（＋1,000円）</label>
+            <label><input type="radio" name="early" value="no" checked> いいえ</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>希望日時 <span class="required">必須</span></label>
+          <input type="text" id="datetime" placeholder="例：2025年1月15日 9:00" required>
+        </div>
+
+        <div class="price-preview">
+          <div class="label">お見積もり（税込）</div>
+          <div class="amount" id="price-display">—</div>
+          <div class="breakdown" id="price-breakdown"></div>
+        </div>
+
+        <button type="submit">予約を送信する</button>
+      </form>
+    </div>
+
+    <!-- 完了画面 -->
+    <div id="complete-screen">
+      <div class="check-icon">✓</div>
+      <h2>ご予約を受け付けました</h2>
+      <p>ご入力いただいたメールアドレスに<br>確認メールをお送りしました。</p>
+
+
+      <div class="summary-box">
+        <div class="row"><span>メールアドレス</span><span id="s-email"></span></div>
+        <div class="row"><span>着付け内容</span><span id="s-menu"></span></div>
+        <div class="row"><span>早朝対応</span><span id="s-early"></span></div>
+        <div class="row"><span>希望日時</span><span id="s-datetime"></span></div>
+        <div class="total-row">
+          <span class="total-label">合計金額（税込）</span>
+          <span class="total-amount" id="s-total"></span>
+        </div>
+      </div>
+
+      <p>後日、担当者よりご連絡いたします。<br>どうぞよろしくお願いいたします。</p>
+    </div>
+
+  </div>
+
+  <script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwCOFEr60UMZ6f3wWrgcfx4Elq9lgCc7Q9nPcuT0Ge1Mpez_6TgY5d2Xa0xilgsOBjq/exec';
+
+    const PRICES = {
+      houmongi:    { label: '訪問着・袴', price: 8500 },
+      furisode:    { label: '振袖・留袖', price: 10000 },
+      '753_7':     { label: '七五三（7歳）', price: 8500 },
+      '753_35':    { label: '七五三（3歳・5歳）', price: 7500 },
+      male_hakama: { label: '男性袴', price: 8500 },
+      male_753:    { label: '男性袴（七五三のお父様）', price: 5500 },
+    };
+    const EARLY_FEE = 1000;
+
+    function calcTotal() {
+      const menuVal = document.getElementById('menu').value;
+      const earlyVal = document.querySelector('input[name="early"]:checked')?.value;
+      if (!menuVal) {
+        document.getElementById('price-display').textContent = '—';
+        document.getElementById('price-breakdown').textContent = '';
+        return null;
+      }
+      const base = PRICES[menuVal].price;
+      const early = earlyVal === 'yes' ? EARLY_FEE : 0;
+      const total = base + early;
+      document.getElementById('price-display').textContent = total.toLocaleString() + '円';
+      const parts = [`基本料金 ${base.toLocaleString()}円`];
+      if (early > 0) parts.push(`早朝対応 +${early.toLocaleString()}円`);
+      document.getElementById('price-breakdown').textContent = parts.join('　');
+      return total;
+    }
+
+    document.getElementById('menu').addEventListener('change', calcTotal);
+    document.querySelectorAll('input[name="early"]').forEach(r => r.addEventListener('change', calcTotal));
+
+    document.getElementById('reservation-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('email').value.trim();
+      const menuVal = document.getElementById('menu').value;
+      const earlyVal = document.querySelector('input[name="early"]:checked').value;
+      const datetime = document.getElementById('datetime').value.trim();
+
+      if (!email || !menuVal || !datetime) {
+        alert('すべての項目を入力してください。');
+        return;
+      }
+
+      const total = calcTotal();
+      const menuLabel = PRICES[menuVal].label;
+      const earlyLabel = earlyVal === 'yes' ? 'あり（＋1,000円）' : 'なし';
+      const totalText = total.toLocaleString() + '円';
+
+      const submitBtn = document.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = '送信中…';
+
+      const params = {
+        guest_email: email,
+        menu:        menuLabel,
+        early:       earlyLabel,
+        datetime:    datetime,
+        total:       totalText,
+      };
+
+      fetch(GAS_URL, {
+        method: 'POST',
+        body: JSON.stringify(params),
+      })
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        if (data.status !== 'ok') throw new Error(data.message || 'error');
+
+        document.getElementById('s-email').textContent = email;
+        document.getElementById('s-menu').textContent = menuLabel;
+        document.getElementById('s-early').textContent = earlyLabel;
+        document.getElementById('s-datetime').textContent = datetime;
+        document.getElementById('s-total').textContent = totalText;
+
+        document.getElementById('form-screen').style.display = 'none';
+        document.getElementById('complete-screen').style.display = 'block';
+      })
+      .catch(function(err) {
+        console.error('送信エラー:', err);
+        alert('メールの送信に失敗しました。しばらく時間をおいて再度お試しください。');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '予約を送信する';
+      });
+    });
+  </script>
+</body>
+</html>
